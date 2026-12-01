@@ -31,7 +31,7 @@ Download RStudio IDE from [https://posit.co/products/open-source/rstudio/](https
 
 ### R (the language)
 
-Download the language R from the local CRAN mirror in Umeå (https://mirror.accum.se/mirror/CRAN/)[https://mirror.accum.se/mirror/CRAN/]
+Download the language R from the local CRAN mirror in Umeå [https://mirror.accum.se/mirror/CRAN/](https://mirror.accum.se/mirror/CRAN/)
 
 Currently (2024-06-09) installing R on MacOS with brew will give an old version (3.5 or so). Bookdown needs R version 4.4, so download R from the R-project website.
 
@@ -56,6 +56,14 @@ If you are using the command line, you can just `cd` to where ever you prefer to
 `git clone https://github.com/bass-manual/manual`
 
 Now git will download all the files and change history from GitHub. When done, all the files will be found in the folder `manual`. In this folder, there is a hidden folder, `.git` where all editing history of the repo is stored as different edits, patches, of all files in the repo.
+
+## In RStudio - install package
+
+File -> Open project -> choose the checked out manual folder.
+
+in R Console (down left) run
+
+`install.packages("bookdown")`
 
 ## Editing the manual
 
