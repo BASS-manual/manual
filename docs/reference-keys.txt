@@ -55,7 +55,7 @@ concurrent-and-merged-assessments
 welcomethank-you-text
 dummyassessments
 assessment-instruments
-copy
+copy-assessments
 treatment
 a-typical-treatment-structure
 creating-a-treatment-container

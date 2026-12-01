@@ -174,7 +174,7 @@ Here too there is a few useful icons. The red phone pictured bellow signals that
 
 ![](newUI/10Assessments/assessmentInstruments.png)
 
-## Copy
+## Copy assessments
 You can create a copy of an  already existing assessment and save it to the same project before editing it. This functionality makes it quick and easy to create several similar assessments that occur at different time points within your project.
 
 It is also possible to mark several or even all assessments of a project and copy them to another project, thus creating two similar projects.
