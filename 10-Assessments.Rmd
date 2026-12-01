@@ -1,22 +1,55 @@
 # Assessments {#assessments}
-Assessments are accessed from the “Assessments” option in the main menu. Note that you first have to choose a project in the dropdown in the main menu to make the Assessments option for that project visible. When you press “Assessments” you will see a view showing the existing assessments of the chosen project. All assessments that are listed in this view can be manually sorted with the upwards pointing arrow symbols to the right of each assessment name. 
+Assessments are accessed from the “Assessments” option in the main menu. Note that you first have to choose a project in the dropdown in the main menu to make the Assessments option for that project visible. When you press “Assessments” you will see a view showing the existing assessments of the chosen project. 
 
-![](images/assessement.png)
+Even before editing the assessments there's a clear overview that lets you know what all the assessments contain, how they're connected, and how they're used. Following is what a typical setup for a project can look like:
 
-You can show or hide the expanded overview by pressing the Show assessments overview-button. Here you can get a quick review of all the included assessments and their corresponding attributes. 
+![](newUI/10Assessments/assessmentExample.png)
 
-**Hint:** Among other things, the assessment overview shows the order of each instrument in all assessments. This is a good place to ensure that the instrument order is kept from one assessment to another throughout the project. It also enables you to easily see if you somewhere have missed to include an instrument that should appear in several, similar assessments.
+If you're uncertain what anything means while you're working, you can hover over the icons and they will give you that information. That information is also listed here: 
+
+***Clinician rated*** assessments have this icon:
+
+![](newUI/10Assessments/assessmentClinicianIcon.png)
+
+***Group assessments*** have this icon:
+
+![](newUI/10Assessments/assessmentGroupIcon.png)
+
+
+***Individual assessments*** have this icon:
+
+![](newUI/10Assessments/assessmentIndividualIcon.png)
+
+***No time limit warning*** which appears when it's missing from an assessment:
+
+![](newUI/10Assessments/assessmentNoTimeLimitIcon.png)
+
+***Notification icons*** and text which explains when and how the user will be contacted about the assessment:
+
+![](newUI/10Assessments/assessmentNotifications.png)
+
+***Dendence*** shows how different assessments are connected through the dependency function to activate them automatically and how much later they will start:
+
+![](newUI/10Assessments/assessmentDependence.png)
+
+***Instruments icon*** is intractable and shows what instruments an assessment contains:
+
+![](newUI/10Assessments/assessmentInstrumentInformation.png)
+
+***Reorder*** is a drag and drop icon that allows you to change the order of the assessments:
+
+![](newUI/10Assessments/assessmentReorder.png)
+
+You can show or hide the expanded overview by pressing the Show assessments overview-button. Here you can get a quick review of all the included assessments and their corresponding attributes.
 
 ## Create or edit assessments
-Add a new assessment to your project by pressing “Create new assessment” at the bottom of the Assessment view. To instead edit an existing assessment, press the pencil symbol to the right of the name of the assessment you want to edit. This opens up the assessment panel where you can set a number of variables that define the assessment: 
+Add a new assessment to your project by pressing “Create new” at the bottom of the Assessment view. To instead edit an existing assessment, press the pencil symbol to the right of the name of the assessment you want to edit. This opens up the assessment panel where you can set a number of variables that define the assessment: 
 
 ### Name 
 Here you can fill in a name for your assessment, for example ***Screening***. 
 
-### Label/Custom label 
-You can either select one of the predefined labels in the drop-down, or write your own label in the Custom label textbox. Adding a custom label will surpass any predefined label that is selected from the drop-down. Note that the assessment label will be visible in reports when you export your data.
-
->**Hint:** By selecting Weekly-assessment or Point-assessment some stats for Repetition (below) are preset. 
+### Label 
+You can either select one of the predefined labels in the drop-down, or write your own label in the empty label textbox. Adding a custom label will surpass any predefined label that is selected from the drop-down. Note that the assessment label will be visible in reports when you export your data.
 
 ### Managed {#assessmentsmanaged}
 This option sets whether data-gathering is managed individually or in groups. 
@@ -25,21 +58,18 @@ This option sets whether data-gathering is managed individually or in groups.
 
 >**Hint:** If your participants start their assessments at different times, you usually choose Individually. The Individually option is also more flexible for long-term studies spanning over months when participants go for vacation and need some individual adjustment to the timing of assessments.
 
-### Repitition 
-The Repetition option sets if the assessment is to be done once or repeatedly, and if so at what intervals and for how many times. 
+### Clinician rated
 
-Assessments with the predefined label “Weekly” have repetition set to Weekly and the interval to 7 days. 
+This option hides all instruments in the assessment for participants and instead enable clinicians to fill in the associated ‘clinician rated’ instruments via the administration interface.
 
-Assessments with the label “Point-assessment” have repetition set to Manual. This means that the next assessment can be set manually to occur at an arbitrary date, independent of the time of the previous assessment. This is useful for assessments that are triggered by irregular events, for example a major flair of symptoms. *Note that this setting (label: Point-assessment or repetition: Manual) is difficult to use correctly. We do not recommend using this setting*.
+This setting allows a clinician to fill in the instrument(s) for a specific patient via Main menu -> Participants -> Groups -> specific group -> specific participant -> Assessments -> specific assessment -> specific instrument -> pen on document symbol
 
-### Time limit 
-Here you can set if participants have to fill out the assessment within a certain time limit. 
+>**Note:** Clinician rated instruments should not be added to self-assessments. Clinician-rated instruments are hidden for participants which makes it impossible for the participant to complete an assessment containing such an instrument. However participant assessments can be added to the clinician rated one.
 
->**Important note:** Setting a time limit for an assessment is extremely important to prevent the results being mixed up with those from similar, subsequent assessments. For example, if an ongoing POST assessment is still accessible when the FOLLOW UP assessment is activated, the results of any of them is duplicated to the other. This results in data reports where no change seems to have occurred between the assessments.
+>**Hint:** Clinician rated assessments won’t send automatic reminders. An option is to use flags instead to mark undone tasks. Options like this will therefore be unable to interact with when a project is marked as clinician rated.
 
-An assessment with the time limit of 7 days that starts on a Monday will be available for the rest of that week but not for the next. 
-
->**Hint:** Keeping the time limit short, or shorter than the repetition interval, has the effect that participants fill in correct data corresponding to the set time-frame, but sometimes will miss the window when they can report. This is useful in assessments where accurate and time-dependent data is more important than full attendance.
+### Randomize instrument order
+With this option you set the order of the included instruments to be randomized. If not set, the order in which the instruments appear in the assessment will be the same as the order they are presented in the box Assessment Instruments shown to the right.
 
 ###	Dependence {#dependence}
 The Dependence option sets when the assessment is to be activated, in relation to the date of a previous assessment. The relationship is kept even if you change the date of the previous assessment. 
@@ -50,34 +80,42 @@ Date offset from is where you select the previous assessment from which the date
 
 Checking Dynamic means that the delay is calculated from the time when the previous assessment was completed instead of the time when it was scheduled. Note that this setting only can be done on individually managed assessments.
 
-Delay is the number of days to wait before activation. 
+Delay is the number of days and/or hours to wait before activation. 
 
 >**Hint:** If you can’t see the calculated date of your assessment in the view under Participants -> Groups -> group name -> Show -> Assessments, try to set the date of the previous interrelated assessment again and press the Save button.
 
-### Clinician rated
+### Schedualing
+This part is about all the different options to pre plan the assessments so you do not need to start them all manually.
 
-This option hides all instruments in the assessment for participants and instead enable clinicians to fill in the associated ‘clinician rated’ instruments via the administration interface.
+### Repitition 
+The Repetition option sets if the assessment is to be done once or repeatedly, and if so at what intervals and for how many times. 
 
-This setting allows a clinician to fill in the instrument(s) for a specific patient via Main menu -> Participants -> Groups -> specific group -> specific participant -> Assessments -> specific assessment -> specific instrument -> pen on document symbol
+**No repetition** means that the assessment will only be sent out once.
 
->**Note:** Clinician rated instruments should not be added to self-assessments. Clinician-rated instruments are hidden for participants which makes it impossible for the participant to complete an assessment containing such an instrument.
+**Custom repetition** means that you can set the exact amount of days until the next assessment starts and how many times it will repeat.
 
->**Hint:** Clinician rated assessments won’t send automatic reminders. An option is to use flags instead to mark undone tasks.
+**Manual repetition** means that you only set the amount of times the assessment will be repeated. The amount of days are instead managed by ***time limit***. When the first one closes, the second one opens and so forth.
 
-### Randomize instrument order
-With this option you set the order of the included instruments to be randomized. If not set, the order in which the instruments appear in the assessment will be the same as the order they are presented in the box Assessment Instruments shown to the right.
+**Note:** Weekly assessments no longer set repetition automatically to 7 days. This is so the label can be used for bi weekly and similar assessments can use the label.
 
-### Welcome/Thank you text 
-Here you write messages formatted in either Markdown or HTML that you want to show to participants before (welcome) and after (thank you) they fill in the assessment.
+### Time limit 
+Here you can set if participants have to fill out the assessment within a certain time limit. 
 
-### Concurrent and merged assessments 
-With this option you can set the order in which coinciding assessments appear to participants.
+>**Important note:** Setting a time limit for an assessment is extremely important to prevent the results being mixed up with those from similar, subsequent assessments. For example, if an ongoing POST assessment is still accessible when the FOLLOW UP assessment is activated, the results of any of them is duplicated to the other. This results in data reports where no change seems to have occurred between the assessments.
 
-If two or more assessments can coincide, you may want to set in which order they appear to participants. This also affects the order of the Welcome/Thank you-messages. The assessment with the lowest number has the highest priority and is shown first. The other assessments and their Welcome/Thank you-messages will follow corresponding to their respective priority order.
+An assessment with the time limit of 7 days that starts on a Monday will be available for the rest of that week but not for the next. 
 
-The ***Merge assessment…*** box sets if an assessment is to be integrated as a part of (after the Welcome text and before the Thank you text) a coinciding, higher-prioritized assessment. Setting this option means that the current Welcome/Thank You-messages are not shown at all on coincidence, but only when the assessment occurs alone or simultaneously as lower-prioritized assessments. 
+>**Hint:** Keeping the time limit short, or shorter than the repetition interval, has the effect that participants fill in correct data corresponding to the set time-frame, but sometimes will miss the window when they can report. This is useful in assessments where accurate and time-dependent data is more important than full attendance.
 
-The ***If merged*** – Show… box sets if Welcome/Thank you-messages are to be shown even on coincidence as per the Merge assessment setting above. Note that it can be tricky to write messages that work both standalone and together with/as part of other assessment messages.
+### Start time hour
+If you want the assessment to start at a certain time, example first thing in the morning or during the evening to not disturb the participant during work hours, you can set the time here.
+
+### Participant flagging 
+This option sets flags to be shown for therapists on certain, participant-specific events.
+
+*Flag participant when assessment becomes activated* raises a flag for participants at the activation of the assessment. 
+
+*Flag late participants* raises a flag for participants that haven’t filled in an assessment within a certain number of days after it became available. You can set the number of days to wait before flagging in the box labeled *Days until participant is flagged late.* If an assessment is late, a flag will immediately be shown on the participant in question in the overview pane under **Participants**.
 
 ### Automatic reminders {#automaticreminders}
 This option sets notes or reminders to automatically be sent to participants on certain events. The basic functionality is that a note is sent the same day as an assessment becomes available. With the check boxes you can choose which media to use, mobile text messages (SMS) and/or email. 
@@ -103,21 +141,17 @@ You can also add reminders to participants who are late with filling in their as
 
 It is also possible to set a *Custom notifications/reminders* text in the corresponding textbox. This text is shared between emails and SMS. The *Subject for activation* emails and SMS can however differ and are set in the two bottom textboxes. Custom notifications/reminders can be up to around 150 characters long. 
 
-### Participant flagging 
-This option sets flags to be shown for therapists on certain, participant-specific events.
+### Concurrent and merged assessments 
+With this option you can set the order in which coinciding assessments appear to participants.
 
-*Flag participant when assessment becomes activated* raises a flag for participants at the activation of the assessment. 
+If two or more assessments can coincide, you may want to set in which order they appear to participants. This also affects the order of the Welcome/Thank you-messages. The assessment with the lowest number has the highest priority and is shown first. The other assessments and their Welcome/Thank you-messages will follow corresponding to their respective priority order.
 
-*Flag late participants* raises a flag for participants that haven’t filled in an assessment within a certain number of days after it became available. You can set the number of days to wait before flagging in the box labeled *Days until participant is flagged late.* If an assessment is late, a flag will immediately be shown on the participant in question in the overview pane under **Participants**.
+The **Merge assessment…** box sets if an assessment is to be integrated as a part of (after the Welcome text and before the Thank you text) a coinciding, higher-prioritized assessment. Setting this option means that the current Welcome/Thank You-messages are not shown at all on coincidence, but only when the assessment occurs alone or simultaneously as lower-prioritized assessments. 
 
-## Copy assessment 
-You can create a copy of an assessment and save it to the same project before editing it. This functionality makes it quick and easy to create several similar assessments that occur at different time points within your project.
+The **If merged** – Show… box sets if Welcome/Thank you-messages are to be shown even on coincidence as per the Merge assessment setting above. Note that it can be tricky to write messages that work both standalone and together with/as part of other assessment messages.
 
-It is also possible to mark several or even all assessments of a project and copy them to another project, thus creating two similar projects.
-
-To copy assessments in the Assessment view, check the boxes of the assessments you want to duplicate. This makes the dropdown menu Copy selected assessments to… appear below the assessment list. From the dropdown you can select the project where you want to paste the assessment. If it is the current project, the copy-pasted assessments will appear at the bottom of the list with the prefix COPY.
-
-![](images/copy-assessment.png)
+### Welcome/Thank you text 
+Here you write messages formatted in either Markdown or HTML that you want to show to participants before (welcome) and after (thank you) they fill in the assessment.
 
 ## Dummy assessments - some scheduling tricks {#dummyassessments}
 
@@ -130,10 +164,23 @@ Empty assessments that doesn’t contain any instruments can be used as timers t
 **Example 3, Scheduling text messages (SMS) or emails:** An empty assessment that is managed In group and linked to a text message can be used to schedule an independent reminder to all participants (i.e. “Happy New Year! If you find it hard to keep to your new lifestyle during events like this, log in and re-read the advice in module 3”). An empty assessment can also be created to remind a single individual that hasn’t done so for a while to log in.
 
 ## Assessment instruments 
-All available instruments are listed in the right panel of the Assessment view. To include an instrument, check the box to the left of its name and then press the *Save* button. The number shown between the brackets to the right of each instrument name shows how many questions the instrument contains. The *Total number of items* top row shows the current total sum of questions in the assessment. 
+All available instruments are listed in the right panel of the Assessment view and is divided into two sections. The top which is the already selected items, and the bottom section with the unselected items. To include an instrument, you press the plus sign to the left, to remove one you use the minus sign in the same place. The number shown between the brackets to the right of each instrument name shows how many questions the instrument contains. The *Total number of items* top row shows the current total sum of questions in the assessment. 
 
-The order in which the instruments appear in the assessment will be the same as the order they are presented in the box Assessment Instruments shown to the right. You can change the order of an instrument listed in the box by pressing the upward arrow to the left of the instrument name. 
+The order in which the instruments appear in the assessment will be the same as the order they are presented in the box Assessment Instruments shown to the right. You can change the order of an instrument listed in the box by using the drag and drop function.
 
-![](images/assessment-instrument.png)
+If you're having a hard time finding a specific instrument, you can use the *Search instrument* bar.
 
->**Hint:** If you can’t see any/all arrows, first select the instruments you want to include and press Save. Then change the order of the instruments and press Save again
+Here too there is a few useful icons. The red phone pictured bellow signals that the instrument is ***not*** adapted for mobile use. The ***i*** icon tells you which other assessments an instrument is being used in.
+
+![](newUI/10Assessments/assessmentInstruments.png)
+
+## Copy
+You can create a copy of an  already existing assessment and save it to the same project before editing it. This functionality makes it quick and easy to create several similar assessments that occur at different time points within your project.
+
+It is also possible to mark several or even all assessments of a project and copy them to another project, thus creating two similar projects.
+
+To copy assessments in the Assessment view, press the **COPY** button that can be found under the foldout menu called **Assessments**, then check the boxes for the relevant assessment/assessments and in the drop down menu pick the relevant project you want the copy/copies to be duplicated to. This will automatically happen once a project is picked and the copied assessment **can not** be deleted.
+
+![](newUI/10Assessments/assessmentCopy.png)
+
+![](newUI/10Assessments/assessmentCopyOptions.png)
